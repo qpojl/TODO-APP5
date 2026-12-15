@@ -57,7 +57,7 @@ function App(){
     return(
         <div className="App">
             <div>
-                <h2>TODOApp</h2>
+                <h2>Tasks</h2>
                 <form onSubmit={(e) => handleSubmit(e)}>
                     <input type="text" onChange={(e) => handleChange(e)} value={inputValue}/>
                     <input type="submit" value="作成" />

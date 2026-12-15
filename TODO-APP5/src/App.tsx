@@ -28,7 +28,7 @@ function App(){
         setInputValue("");
     }
 
-    const handleEdit = (e:React.ChangeEvent<HTMLInputElement>, id:number, inputValue:string) =>{
+    const handleEdit = (id:number, inputValue:string) =>{
         const editTodo = todos.map((todo) =>{
             if(todo.id === id){
                 todo.inputValue = inputValue;
@@ -39,7 +39,7 @@ function App(){
         setTodos(editTodo)
     }
 
-    const handleChecked = (e:React.ChangeEvent<HTMLInputElement>, id:number, checked:boolean) =>{
+    const handleChecked = (id:number, checked:boolean) =>{
         const editTodo = todos.map((todo) =>{
             if(todo.id === id){
                 todo.checked = !checked;
@@ -65,8 +65,8 @@ function App(){
                 <ul>
                     {todos.map((todo) => (
                         <li key={todo.id}>
-                            <input type="text" onChange={(e) => handleEdit(e,todo.id, e.target.value)} value={todo.inputValue} disabled={todo.checked}/>
-                            <input type="checkbox" onChange={(e) => handleChecked(e, todo.id, todo.checked)} />
+                            <input type="text" onChange={(e) => handleEdit(todo.id, e.target.value)} value={todo.inputValue} disabled={todo.checked}/>
+                            <input type="checkbox" onChange={() => handleChecked(todo.id, todo.checked)} />
                             <button onClick={() => handleDelete(todo.id)}>削除</button>
                         </li>
                     ))}
